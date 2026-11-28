@@ -2,3 +2,5 @@ Notes_Perso.txt
 db.properties
 *.class
 lib/
+.vscode/
+bin/
