@@ -10,20 +10,21 @@ public class LoginFailure extends SecurityEvent{
     }
 
     @Override
-    public int getRiskScore(){ // Score de 0 à 9
-        System.out.println("-> Exécution du calcul dans LoginFailure");
+    public int getRiskScore() {
         int f = this.nbFailure;
-        int score = 0;
-        if(f > 2){
-            score = score + 7;
+        if (f > 10) {
+            return 9;
         }
-        if(f > 4){
-            score = score + 1;
+        if (f >= 8) {
+            return 8;
         }
-        else{
-            score = score + 1;
+        if (f >= 5) {
+            return 6;
         }
-        return score;
+        if (f >= 3) {
+            return 4;
+        }
+        return Math.max(0, f);
     }
 
     @Override

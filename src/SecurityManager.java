@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class SecurityManager {
@@ -9,11 +10,15 @@ public class SecurityManager {
     }
 
     public List<SecurityEvent> getJournal(){
-        return this.journal;
+        return Collections.unmodifiableList(this.journal);
     }
 
     public void saveEvent(SecurityEvent event){
         journal.add(event);
+    }
+
+    public void clearJournal(){
+        this.journal.clear();
     }
 
     public void searchEvent(){
@@ -21,6 +26,11 @@ public class SecurityManager {
         for(SecurityEvent e : this.journal){
             System.out.println(e);
         }
+    }
+
+    public void replaceEvents(List<SecurityEvent> events) {
+        this.journal.clear();
+        this.journal.addAll(events);
     }
     // -----------------------------------
     // 1. Compter le nombre d'évènement dans le journal
@@ -70,6 +80,9 @@ public class SecurityManager {
     // 5. Score minimum et maximum
     // -----------------------------------
     public int[] getMaxMinScore(){
+        if(this.journal.isEmpty()){ // évite l'erreur get(0) sur un journal vide
+            return new int[]{0, 0};
+        }
         SecurityEvent firstEvent = this.journal.get(0);
         int scoreMin = firstEvent.getRiskScore();
         int scoreMax = firstEvent.getRiskScore();

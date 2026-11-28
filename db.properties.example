@@ -1,0 +1,8 @@
+# Copie ce fichier en "db.properties" (dans le dossier du projet) puis remplace les valeurs.
+# Le fichier db.properties contient le mdp donc ne jamais publier !
+
+# Adresse de la base. Si MySQL refuse la connexion avec "Public Key Retrieval is not allowed",
+# ajoute  &allowPublicKeyRetrieval=true  à la fin de l'URL.
+db.url=jdbc:mysql://localhost:Numéro_de_port_du_serveur_MySQL/Nom_de_la_base_de_donnée?characterEncoding=UTF-8&connectTimeout=3000
+db.user= "root si on est en local, a définir sinon"
+db.password= "aucun mdp si on est en local, a définir sinon"

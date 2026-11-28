@@ -21,18 +21,29 @@ public class SuspiciousActivity extends SecurityEvent{
         return this.dataVolumeMo;
     }
 
-    @Override 
-    public int getRiskScore(){
-        System.out.println("-> Exécution du calcul dans SuspiciousActivity");
+    @Override
+    public int getRiskScore() {
         int score = 0;
-        if(activityType.equals("Scan de ports") || activityType.equals("Téléchargements massif") || activityType.equals("Modification de mot de passe")){
-            score = score + 7;
+        if ("Téléchargements massif".equals(this.activityType)) {
+            score += 4;
+        } else if ("Modification de mot de passe".equals(this.activityType)) {
+            score += 3;
+        } else if ("Scan de ports".equals(this.activityType)) {
+            score += 2;
         }
-        if(severityLevel > 3){
-            score = score + 1;
+    
+        if (this.severityLevel >= 4) {
+            score += 3;
+        } else if (this.severityLevel == 3) {
+            score += 2;
+        } else if (this.severityLevel == 2) {
+            score += 1;
         }
-        if(dataVolumeMo > 50000){
-            score = score + 1;
+    
+        if (this.dataVolumeMo > 50000) {
+            score += 2;
+        } else if (this.dataVolumeMo > 15000) {
+            score += 1;
         }
         return score;
     }

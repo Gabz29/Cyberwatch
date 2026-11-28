@@ -23,16 +23,15 @@ public class LoginSuccess extends SecurityEvent{
 
     @Override
     public int getRiskScore(){
-        System.out.println("-> Exécution du calcul dans LoginSuccess");
         int score = 0;
-        if(this.username.equals("admin")){
-            score = score + 7;
+        if ("admin".equals(this.username)) {
+            score += 4;
         }
-        if(this.outsideWorkingHours){// Horloge basé sur 24h
-            score = score + 1;
+        if (this.outsideWorkingHours) {
+            score += 2;
         }
-        if(this.isNewDevice){
-            score = score + 1;
+        if (this.isNewDevice) {
+            score += 3;
         }
         return score;
     }
